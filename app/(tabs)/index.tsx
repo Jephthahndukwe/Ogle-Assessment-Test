@@ -1,98 +1,100 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+export default function FeedScreen() {
+  const listings = [
+    {
+      id: 1,
+      image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800',
+      price: '$450,000',
+      address: '123 Main Street',
+      city: 'Houston, TX',
+      beds: 3,
+      baths: 2,
+      sqft: 1850,
+    },
+    {
+      id: 2,
+      image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800',
+      price: '$525,000',
+      address: '456 Oak Avenue',
+      city: 'Houston, TX',
+      beds: 4,
+      baths: 3,
+      sqft: 2200,
+    },
+    {
+      id: 3,
+      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800',
+      price: '$380,000',
+      address: '789 Pine Road',
+      city: 'Houston, TX',
+      beds: 2,
+      baths: 2,
+      sqft: 1400,
+    },
+  ];
 
-export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View className="flex-1 bg-gray-50">
+      {/* Header */}
+      <View className="bg-white px-6 pt-12 pb-4 shadow-sm">
+        <Text className="text-2xl text-slate-900" style={{ fontFamily: 'Roboto-Bold' }}>
+          Feed
+        </Text>
+        <Text className="text-gray-500 text-sm mt-1" style={{ fontFamily: 'Roboto-Regular' }}>
+          Discover homes near you
+        </Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ScrollView className="flex-1 px-4 py-4">
+        {listings.map((listing) => (
+          <TouchableOpacity
+            key={listing.id}
+            className="bg-white rounded-2xl mb-4 shadow-sm overflow-hidden"
+            activeOpacity={0.9}
+          >
+            <Image
+              source={{ uri: listing.image }}
+              className="w-full h-48"
+              resizeMode="cover"
+            />
+            <View className="p-4">
+              <Text className="text-xl text-slate-900 mb-1" style={{ fontFamily: 'Roboto-Bold' }}>
+                {listing.price}
+              </Text>
+              <Text className="text-gray-700 mb-1" style={{ fontFamily: 'Roboto-Regular' }}>
+                {listing.address}
+              </Text>
+              <Text className="text-gray-500 text-sm mb-3" style={{ fontFamily: 'Roboto-Regular' }}>
+                {listing.city}
+              </Text>
+              <View className="flex-row gap-4">
+                <View className="flex-row items-center">
+                  <Ionicons name="bed" size={16} color="#6B7280" />
+                  <Text className="text-gray-600 text-sm ml-1" style={{ fontFamily: 'Roboto-Regular' }}>
+                    {listing.beds} beds
+                  </Text>
+                </View>
+                <View className="flex-row items-center">
+                  <Ionicons name="water" size={16} color="#6B7280" />
+                  <Text className="text-gray-600 text-sm ml-1" style={{ fontFamily: 'Roboto-Regular' }}>
+                    {listing.baths} baths
+                  </Text>
+                </View>
+                <View className="flex-row items-center">
+                  <Ionicons name="resize" size={16} color="#6B7280" />
+                  <Text className="text-gray-600 text-sm ml-1" style={{ fontFamily: 'Roboto-Regular' }}>
+                    {listing.sqft} sqft
+                  </Text>
+                </View>
+              </View>
+            </View>
+          </TouchableOpacity>
+        ))}
+
+        <View className='h-10' />
+      </ScrollView>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
