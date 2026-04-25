@@ -1,5 +1,5 @@
 import avatar from "@/assets/images/avatar.jpg";
-import { Entypo } from "@expo/vector-icons";
+import { Entypo, MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { styled } from "nativewind";
 import React, { useRef, useState } from "react";
@@ -226,16 +226,16 @@ const Slide2 = () => (
 // Slide 3: Tours to offer
 const Slide3 = () => (
   <StyledView className="flex-1 px-6 justify-center items-center">
-    <StyledView className="items-center mb-5 relative h-[150px] justify-center">
+    <StyledView className="items-center mb-5 relative  justify-center">
       <StyledView className="absolute top-0 left-15">
         <StyledText className="text-[20px] text-dark-navy">✦</StyledText>
       </StyledView>
       <StyledView className="flex-row items-start">
-        <StyledText className="text-[28px] font-extrabold text-primary leading-none" style={{ fontFamily: 'Roboto-Black' }}>$</StyledText>
-        <StyledText className="text-[130px] font-extrabold text-primary tracking-[-2px] leading-none" style={{ fontFamily: 'Roboto-Black' }}>10k</StyledText>
+        <StyledText className="text-[100px] text-primary leading-none mt-6" style={{ fontFamily: 'Roboto-Black' }}>$</StyledText>
+        <StyledText className="text-[180px] text-primary tracking-[-2px] leading-none" style={{ fontFamily: 'Roboto-Black' }}>10k</StyledText>
       </StyledView>
       <StyledView className="absolute bottom-2.5 right-5">
-        <StyledText className="text-[30px] mb-3" style={{ fontFamily: 'Roboto-Black' }}>�</StyledText>
+        <MaterialCommunityIcons name="piggy-bank" size={100} color="black" />
       </StyledView>
       <StyledView className="flex-row absolute bottom-0">
         <StyledText className="text-[14px] text-dark-navy mr-7.5">✦</StyledText>
@@ -243,7 +243,7 @@ const Slide3 = () => (
       </StyledView>
     </StyledView>
 
-    <StyledText className="text-[30px] text-dark-navy text-center leading-[34px] mb-4" style={{ fontFamily: 'Roboto-Black' }}>
+    <StyledText className="text-[30px] text-dark-navy text-center leading-[34px] mb-4 mt-10" style={{ fontFamily: 'Roboto-Black' }}>
       Save thousands towards your closing costs
     </StyledText>
     <StyledText className="text-[15px] text-gray-700 leading-6 px-3 text-center mb-[30px]" style={{ fontFamily: 'Roboto-Regular' }}>

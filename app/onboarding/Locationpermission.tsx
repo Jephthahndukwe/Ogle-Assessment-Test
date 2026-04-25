@@ -125,7 +125,7 @@ export default function LocationPermissionScreen() {
             className="w-4 h-4 bg-dark-navy"
             style={{
               transform: [{ rotate: "45deg" }],
-              marginTop: -8,
+              marginTop: -11,
               borderRadius: 2,
             }}
           />

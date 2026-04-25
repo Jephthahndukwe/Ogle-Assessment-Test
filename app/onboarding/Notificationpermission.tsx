@@ -51,8 +51,24 @@ export default function NotificationPermissionScreen() {
 
         <StyledView className="absolute -top-2 left-0 w-[30px] h-[30px] justify-center items-center">
           <Entypo name="message" size={33} color="black" />
-          <StyledView className="absolute top-2 left-2">
-            <MaterialCommunityIcons name="home-outline" size={17} color="white" />
+          <StyledView className="absolute top-2.5 left-2">
+             <StyledView className="items-center">
+              <StyledView 
+                className=""
+                style={{
+                  width: 0,
+                  height: 0,
+                  borderLeftWidth: 8,
+                  borderRightWidth: 8,
+                  borderBottomWidth: 7,
+                  borderLeftColor: "transparent",
+                  borderRightColor: "transparent",
+                  borderBottomColor: "#FFFFFF",
+                }}
+              />
+              <StyledView className="w-2 h-1 bg-white" />
+            </StyledView>
+            {/* <MaterialCommunityIcons name="home-outline" size={17} color="white" /> */}
           </StyledView>
         </StyledView>
       </StyledView>
