@@ -1,4 +1,4 @@
-import { CustomModal } from "@/app/components/CustomModal";
+import { CustomModal } from "@/components/CustomModal";
 import { useOnboardingData } from "@/hooks/useOnboardingData";
 import { AntDesign, Entypo } from "@expo/vector-icons";
 import AsyncStorage from '@react-native-async-storage/async-storage';

@@ -1,5 +1,5 @@
-import { LoadingDots } from "@/app/components/LoadingDots";
-import { ProgressBar } from "@/app/components/ProgressBar";
+import { LoadingDots } from "@/components/LoadingDots";
+import { ProgressBar } from "@/components/ProgressBar";
 import { useOnboardingData } from "@/hooks/useOnboardingData";
 import { useRouter } from "expo-router";
 import React, { useEffect, useState } from "react";

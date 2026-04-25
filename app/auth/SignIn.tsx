@@ -1,5 +1,5 @@
-import { CustomModal } from "@/app/components/CustomModal";
-import { LoadingDots } from "@/app/components/LoadingDots";
+import { CustomModal } from "@/components/CustomModal";
+import { LoadingDots } from "@/components/LoadingDots";
 import { useOnboardingData } from "@/hooks/useOnboardingData";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
