@@ -42,7 +42,6 @@ export default function OffersScreen() {
 
   return (
     <View className="flex-1 bg-gray-50">
-      {/* Header */}
       <View className="bg-white px-6 pt-12 pb-4 shadow-sm">
         <Text className="text-2xl text-slate-900" style={{ fontFamily: 'Roboto-Bold' }}>
           My Offers

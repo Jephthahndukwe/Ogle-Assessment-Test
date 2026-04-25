@@ -129,7 +129,6 @@ export default function MapSearchScreen() {
 
   return (
     <View className="flex-1 bg-white">
-
       {/* MAP */}
       <MapView
         style={{ flex: 1 }}
@@ -169,7 +168,6 @@ export default function MapSearchScreen() {
         ))}
       </MapView>
 
-      {/* SEARCH BAR */}
       <View className="absolute top-0 left-0 right-0 pt-14 px-4 z-10">
         <View className="flex-row items-center gap-2">
 
@@ -229,7 +227,6 @@ export default function MapSearchScreen() {
         </View>
       </View>
 
-      {/* Menu Dropdown */}
       {showMenu && (
         <>
           <TouchableOpacity 
@@ -266,7 +263,6 @@ export default function MapSearchScreen() {
         </>
       )}
 
-      {/* TOOLTIP */}
       {tooltipVisible && (
         <View className="absolute bottom-32 left-4 right-4">
           <View className="bg-white rounded-2xl p-5 shadow-lg">
@@ -284,7 +280,6 @@ export default function MapSearchScreen() {
             </TouchableOpacity>
           </View>
 
-          {/* Arrow */}
           <View className="items-center -mt-1">
             <View
               style={{
@@ -302,7 +297,6 @@ export default function MapSearchScreen() {
         </View>
       )}
 
-      {/* ALL LISTINGS */}
       <TouchableOpacity 
         className="absolute bottom-20 left-0 right-0 items-center"
         onPress={() => router.push('/screens/AllListings')}
